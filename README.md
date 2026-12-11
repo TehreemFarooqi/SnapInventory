@@ -6,7 +6,7 @@ Turn a photograph into a checked inventory list you can download. In this three-
 
 Everything runs in your browser with GitHub Codespaces and deploys to Streamlit Community Cloud—no local setup, webcam, API key, or paid plan is required. The pretrained model and sample photos are included.
 
-![SnapInventory detecting a cup and dining table in a sample photo and listing one of each in the inventory.](docs/completed-example.png)
+![SnapInventory detecting office equipment such as chairs, monitors, a keyboard, books, and a potted plant in the main sample photo.](docs/completed-example.png)
 
 ---
 
@@ -18,7 +18,7 @@ Everything runs in your browser with GitHub Codespaces and deploys to Streamlit 
 
 ### Confidence threshold experiment
 
-1. **Choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
+1. **Using the `Office equipment` sample photo, choose two confidence settings that produce different inventory results. What settings did you choose, and how did the detected objects and their counts change?**
    *Write your 1–2 line answer here.*
 
 2. **Which function you implemented controls this behaviour, and how does it decide which detections to keep?**

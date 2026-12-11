@@ -6,10 +6,12 @@ Original application code and exercises use the [MIT license](LICENSE). The foll
 | --- | --- |
 | `model/nanodet.onnx`, `model/nanodet.py` | Unmodified NanoDet-Plus m 1.5×, 416-pixel FP32 weights and inference wrapper from OpenCV Zoo. The weight file has been renamed. OpenCV credits Sri Siddarth Chakaravarthy for the Zoo contribution. The model directory licenses all its files under Apache-2.0. [Pinned source and license statement](https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/object_detection_nanodet) · [Included license](model/LICENSE) |
 | `model/labels.txt` | The 80 COCO category names in the Zoo demo's model-output order, reformatted to one name per line. [Source](https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/object_detection_nanodet/demo.py) · [Apache-2.0](model/LICENSE) |
-| `samples/coffee.png` | Coffee at Pikolo Espresso Bar, photographed by Rachel Michetti and released under CC0. [Original file](https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/coffee.png) · [Attribution](https://scikit-image.org/docs/0.24.x/api/skimage.data.html#skimage.data.coffee) |
-| `samples/chelsea.png` | Chelsea the cat, photographed by Stefan van der Walt and released under CC0. [Original file](https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/chelsea.png) · [Attribution](https://scikit-image.org/docs/0.24.x/api/skimage.data.html#skimage.data.chelsea) |
+| `samples/office_equipment.jpg` | Co-working office desks with chairs, monitors, laptops, and supplies, sourced from Pexels and used under the Pexels License. [Original photo](https://www.pexels.com/photo/spacious-co-working-office-with-wooden-desks-laptops-and-modern-chairs-7658310/) |
+| `samples/beverage_shelf.jpg` | Retail shelves stocked with bottled soft drinks, sourced from Pexels and used under the Pexels License. [Original photo](https://www.pexels.com/photo/shelf-with-glass-bottles-14373170/) |
+| `samples/kitchen_tableware.jpg` | Table stocked with ceramic cups and bowls, sourced from Pexels and used under the Pexels License. [Original photo](https://www.pexels.com/photo/cozy-dining-setup-with-wooden-table-ceramic-plates-and-cushioned-chairs-14341984/) |
+| `samples/computer_workstation.jpg` | Dual-monitor computer workstation with keyboards and mice, sourced from Pexels and used under the Pexels License. [Original photo](https://www.pexels.com/photo/a-clean-and-modern-office-desk-with-dual-monitors-and-ergonomic-chairs-ideal-for-5499551/) |
 
-The two sample files are unmodified. The screenshot in `docs/completed-example.png` shows the coffee photo with the app's predictions drawn over it. [CC0 1.0 dedication](https://creativecommons.org/publicdomain/zero/1.0/)
+The sample photos are resized for lightweight web delivery. The preview image in `docs/completed-example.png` shows `samples/office_equipment.jpg` with the app's predictions drawn over it. [Pexels License](https://www.pexels.com/license/)
 
 ## Model and data
 

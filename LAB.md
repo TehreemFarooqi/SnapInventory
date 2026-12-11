@@ -33,7 +33,7 @@ You will do all editing, testing, previewing, and Git steps inside **GitHub Code
    ```bash
    python -m streamlit run app.py
    ```
-   Click **Open in Browser** when the port `8501` notification appears (or open the **Ports** tab beside **Terminal** and click the globe icon next to `8501`). You should see the sample coffee photo and `Lab in progress · TODO 1`.
+   Click **Open in Browser** when the port `8501` notification appears (or open the **Ports** tab beside **Terminal** and click the globe icon next to `8501`). You should see the **Office equipment** photo and `Lab in progress · TODO 1`.
 
    Leave Streamlit running there, and click **`+`** in the terminal panel to open a second terminal for running tests and Git commands.
 
@@ -51,7 +51,7 @@ Each Python file begins with a one-line comment explaining what it does. You wil
 | `vision.py` | Supplied detector code: loads the bundled pretrained `NanoDet` model and returns labeled boxes. |
 | `inventory.py` | **You edit this (TODOs 3–5):** filters detections, counts categories, and builds the CSV. |
 | `tests/test_lab.py` | Tests you run in the terminal to check each TODO. |
-| `model/` and `samples/` | Bundled pretrained model, 80 object labels, and two sample photos. |
+| `model/` and `samples/` | Bundled pretrained model, 80 object labels, and four inventory sample photos. |
 
 Data flows through the app in five steps:
 `Photo → AI predictions → Filter → Count → Export`
@@ -59,7 +59,7 @@ Data flows through the app in five steps:
 **Before coding:**
 - Open `app.py`, `detector.py`, and `inventory.py` and read their top-of-file descriptions.
 - Ask Copilot Chat: *"How does a photo move from `app.py` through `detector.py` and `inventory.py` to the downloaded CSV?"* and *"Which parts of SnapInventory use the AI model, and which parts are ordinary Python code?"*
-- Look at **Coffee break** in your preview tab and note two items you expect the detector to find.
+- Look at the **Office equipment** photo in your preview tab and note two items you expect the detector to find. (Three additional sample photos—**Beverage shelf**, **Kitchen tableware**, and **Computer workstation**—are also available in the sidebar for experimentation.)
 
 ---
 
@@ -111,7 +111,7 @@ In Python, a method on an object is called with a dot: `object.method(argument)`
 
 - **Specification:** Complete `filter_predictions(predictions, threshold)`. Given a list of prediction dictionaries and a float `threshold`, return a **new** list containing only the predictions whose `"confidence"` value is greater than or equal to `threshold`, keeping their original order and leaving `predictions` unchanged. Return `[]` if none qualify.
 - **Example:** Predictions with confidences `0.80`, `0.49`, and `0.50` at `threshold = 0.50` return the first and third predictions.
-- **Verify:** Run `python -m unittest tests.test_lab.TestTodo3 -v` (2 tests pass). In the preview, boxes appear on **Coffee break** at `0.35`, vanish at `1.00`, and the message advances to `TODO 4`. Set the slider back to `0.35`.
+- **Verify:** Run `python -m unittest tests.test_lab.TestTodo3 -v` (2 tests pass). In the preview, boxes appear on **Office equipment** at `0.35`, vanish at `1.00`, and the message advances to `TODO 4`. Set the slider back to `0.35`.
 - **Save:** Commit and push `inventory.py` (e.g. `Complete TODO 3`).
 
 <details>
@@ -125,7 +125,7 @@ Start with an empty list and inspect `item["confidence"]` for each prediction di
 
 - **Specification:** Complete `count_labels(predictions)`. Given a list of prediction dictionaries, return a dictionary mapping each `"label"` string to the number of times it appears. Return `{}` for an empty list.
 - **Example:** Predictions with labels `cup`, `bottle`, `cup` return `{"cup": 2, "bottle": 1}`.
-- **Verify:** Run `python -m unittest tests.test_lab.TestTodo4 -v` (2 tests pass). Switch the preview to **Chelsea the cat** at `0.35`—the table should show `cat` with count `1`, and the message advances to `TODO 5`.
+- **Verify:** Run `python -m unittest tests.test_lab.TestTodo4 -v` (2 tests pass). On **Office equipment** at `0.35`, the inventory table shows category counts (such as `chair`, `book`, `tv`, `keyboard`, and `potted plant`) whose total matches the number of boxes, and the message advances to `TODO 5`.
 - **Save:** Commit and push `inventory.py` (e.g. `Complete TODO 4`).
 
 <details>
@@ -139,7 +139,7 @@ Track counts in a dictionary: set a label's count to `1` the first time you see 
 
 - **Specification:** Complete `inventory_csv(counts)`. Given a dictionary such as `{"cup": 2, "dining table": 1}`, use the already-created `csv.writer` object `writer` to write one `[category, count]` row for each entry in `counts`. Keep the supplied `category,count` header above and `return output.getvalue()` below. For `{}`, only the header row should be returned.
 - **Example:** `{"cup": 2, "dining table": 1}` produces `category,count`, `cup,2`, and `dining table,1`.
-- **Verify:** Run `python -m unittest tests.test_lab.TestTodo5 -v` (2 tests pass). On **Chelsea the cat** at `0.35`, click **Download inventory CSV** and check that the file contains `category,count` and `cat,1`.
+- **Verify:** Run `python -m unittest tests.test_lab.TestTodo5 -v` (2 tests pass). On **Office equipment** at `0.35`, click **Download inventory CSV** and check that the file starts with `category,count` followed by the category counts shown in the table.
 - **Save:** Commit and push `inventory.py` (e.g. `Complete TODO 5`).
 
 <details>
@@ -155,7 +155,7 @@ Python dictionaries have an `.items()` method that gives each `(key, value)` pai
    ```bash
    python -m unittest discover -s tests -v
    ```
-2. **Experiment with the confidence slider.** In your preview tab, switch back to **Coffee break** and try different values of **Minimum confidence** (from `0.20` to `1.00`) until you find two settings that produce different inventory results. *(Optional: test **Upload** with a non-sensitive JPG or PNG under 5 MB.)* You will record your findings in `README.md` in Section 7.
+2. **Experiment with the confidence slider.** In your preview tab, use the main sample photo (**Office equipment**) and try different values of **Minimum confidence** (from `0.20` to `1.00`) until you find two settings that produce different inventory results—you will record your findings in `README.md` in Section 7. You can also explore the other sample photos (**Beverage shelf**, **Kitchen tableware**, and **Computer workstation**) or test **Upload** with a non-sensitive JPG or PNG under 5 MB.
 
 ---
 
@@ -167,7 +167,7 @@ Deploying to **Streamlit Community Cloud** is required so anyone can open your f
 2. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with **Continue with GitHub**. (If GitHub lists any organizations under *Organization access*, do **not** click Request or Grant—simply click the green **Authorize streamlit** button so only your personal account is connected.)
 3. Click **Create app → Deploy a public app from GitHub**.
 4. Choose your fork, branch **`main`**, and main file **`app.py`**. Open **Advanced settings**, select **Python 3.12**, and click **Deploy**.
-5. Once deployed, open your `*.streamlit.app` link in a **private/incognito** window and verify both sample photos and CSV download.
+5. Once deployed, open your `*.streamlit.app` link in a **private/incognito** window and verify the sample photos and CSV download.
 
 **Fallback (hosting or network failure only):** if Streamlit Community Cloud is unreachable, keep `python -m streamlit run app.py` running in Codespaces, open the **Ports** tab, set port `8501` visibility to **Public** temporarily (or demo live to your instructor/TA), and note the fallback in your `README.md`.
 

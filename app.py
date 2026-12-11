@@ -10,7 +10,12 @@ import inventory
 from photos import decode_photo, draw_predictions
 
 ROOT = Path(__file__).resolve().parent
-SAMPLES = {"Coffee break": "coffee.png", "Chelsea the cat": "chelsea.png"}
+SAMPLES = {
+    "Office equipment": "office_equipment.jpg",
+    "Beverage shelf": "beverage_shelf.jpg",
+    "Kitchen tableware": "kitchen_tableware.jpg",
+    "Computer workstation": "computer_workstation.jpg",
+}
 st.set_page_config(page_title="SnapInventory", page_icon="📦", layout="wide")
 
 
